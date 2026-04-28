@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Jost', sans-serif;
+
+    --background: 40 6% 97%;        /* #fafaf9 */
+    --foreground: 24 10% 10%;       /* #1c1917 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 24 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 10% 10%;
+
+    --primary: 24 10% 10%;          /* #1c1917 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 30 5% 96%;         /* #f5f5f4 */
+    --secondary-foreground: 24 10% 10%;
+
+    --muted: 30 5% 96%;
+    --muted-foreground: 25 6% 45%;  /* #78716c */
+
+    --accent: 30 5% 96%;
+    --accent-foreground: 24 10% 10%;
+
+    --destructive: 345 25% 40%;     /* #8b4252 */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 7% 82%;            /* #d6d3d1 */
+    --input: 30 7% 82%;
+    --ring: 24 10% 10%;
+
+    --radius: 9px;
+
+    /* Sidebar */
+    --sidebar-background: 24 10% 10%;
+    --sidebar-foreground: 30 6% 64%;   /* #a8a29e */
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 24 10% 10%;
+    --sidebar-accent: 25 7% 16%;       /* #2c2927 */
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 25 7% 20%;
+    --sidebar-ring: 0 0% 100%;
+    --sidebar-muted: 25 5% 34%;        /* #57534e */
+
+    /* Semantic accents */
+    --accent-green: 145 26% 39%;       /* #4a7c59 */
+    --accent-green-light: 145 40% 90%; /* #dcf0e3 */
+    --accent-blue: 210 30% 43%;        /* #3b6fa0 */
+    --accent-blue-light: 210 45% 91%;  /* #ddeaf6 */
+    --accent-amber: 42 40% 31%;        /* #8b6914 */
+    --accent-amber-light: 45 90% 90%;  /* #fdf3d0 */
+    --accent-rose: 345 25% 40%;        /* #8b4252 */
+    --accent-rose-light: 345 40% 92%;  /* #f5dde2 */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-body);
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .afterme-card {
+    @apply bg-card rounded-[9px] p-6 transition-all duration-300 ease-out;
+    border: 0.5px solid hsl(var(--border));
+    box-shadow: none;
+  }
+
+  .afterme-card:hover {
+    border-color: hsl(var(--foreground) / 0.18);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px -6px hsl(var(--foreground) / 0.06);
+  }
+}
